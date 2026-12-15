@@ -1,21 +1,22 @@
 import os, glob, tempfile, uuid
+from urllib.parse import urlparse
 from flask import Flask, request, jsonify, send_file, send_from_directory, after_this_request
-from flask_cors import CORS
 import yt_dlp
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.gettempdir()
-COOKIES = os.environ.get("YTDLP_COOKIES")
+ALLOWED = ("tiktok.com", "facebook.com", "fb.watch", "fb.com")
 
 app = Flask(__name__)
-CORS(app)
+
+
+def allowed(url):
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in ALLOWED)
 
 
 def base_opts():
-    o = {"quiet": True, "noplaylist": True, "socket_timeout": 30}
-    if COOKIES and os.path.exists(COOKIES):
-        o["cookiefile"] = COOKIES
-    return o
+    return {"quiet": True, "noplaylist": True, "socket_timeout": 30}
 
 
 @app.get("/")
@@ -31,14 +32,14 @@ def health():
 @app.get("/info")
 def info():
     url = request.args.get("url", "").strip()
-    if not url:
-        return jsonify(error="الرابط مفقود"), 400
+    if not allowed(url):
+        return jsonify(error="الموقع بيدعم تيك توك وفيسبوك بس"), 400
     try:
         with yt_dlp.YoutubeDL({**base_opts(), "skip_download": True}) as ydl:
             d = ydl.extract_info(url, download=False)
         heights = sorted({f.get("height") for f in d.get("formats", [])
                           if f.get("height") and f.get("vcodec") != "none"}, reverse=True)
-        qualities = [h for h in heights if h in (2160, 1440, 1080, 720, 480, 360)] or heights[:3]
+        qualities = [h for h in heights if h in (1080, 720, 480, 360)] or heights[:3]
         return jsonify(title=d.get("title"), thumbnail=d.get("thumbnail"),
                        duration=d.get("duration"), uploader=d.get("uploader"),
                        qualities=qualities)
@@ -49,6 +50,8 @@ def info():
 @app.get("/download")
 def download():
     url = request.args.get("url", "").strip()
+    if not allowed(url):
+        return jsonify(error="الموقع بيدعم تيك توك وفيسبوك بس"), 400
     q = request.args.get("q", "best")
     stem = os.path.join(TMP, f"monem_{uuid.uuid4().hex}")
     opts = {**base_opts(), "outtmpl": stem + ".%(ext)s"}
