@@ -61,7 +61,7 @@ catch(err){say(err.name=='TimeoutError'?'في خول تاني قعد ينزل، 
 finally{$('go').disabled=false}};
 function show(u,d){$('th').src=d.thumbnail||'';$('ti').textContent=d.title||'فيديو';const qs=$('qs');qs.innerHTML='';
 const add=(q,l)=>{const a=document.createElement('a');a.className='q';a.textContent=l;a.href='/download?url='+encodeURIComponent(u)+'&q='+q;a.onclick=()=>say('التحميل بدأ… استنى شوية ⏳');qs.appendChild(a)};
-add('best','أعلى جودة');(d.qualities||[]).forEach(h=>add(h,h+'p'));add('audio','صوت MP3');$('res').style.display='flex'}
+add('best','جودة للكسم');(d.qualities||[]).forEach(h=>add(h,h+'p'));add('audio',' صوت بس');$('res').style.display='flex'}
 </script>
 </body>
 </html>
