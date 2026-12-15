@@ -37,9 +37,9 @@ footer{text-align:center;color:var(--m);font-size:12px;margin-top:26px}
 <body>
 <div class="band"></div>
 <div class="wrap">
-<header><h1>نزّل <span>يا</span> منعم ↓</h1><p class="sub">الصق رابط تيك توك أو يوتيوب أو فيسبوك، واختار الجودة.</p></header>
+<header><h1>نزّل <span>يا</span> منعم ↓</h1><p class="sub">الصق رابط تيك توك أو فيسبوك، واختار الجودة.</p></header>
 <div class="card">
-<div class="pfs"><span class="pf" id="tt">تيك توك</span><span class="pf" id="yt">يوتيوب</span><span class="pf" id="fb">فيسبوك</span></div>
+<div class="pfs"><span class="pf" id="tt">تيك توك</span><span class="pf" id="fb">فيسبوك</span></div>
 <form id="f"><input id="u" type="url" placeholder="https://..." required><button id="go">نزّل</button></form>
 <div id="hint"></div>
 <div id="res"><img id="th" alt=""><div><h3 id="ti"></h3><div id="qs"></div></div></div>
@@ -49,11 +49,11 @@ footer{text-align:center;color:var(--m);font-size:12px;margin-top:26px}
 <script>
 const $=x=>document.getElementById(x),hint=$('hint');
 function kind(u){let h='';try{h=new URL(u).hostname}catch(e){}
-if(/tiktok\.com$/.test(h))return'tt';if(/(youtube\.com|youtu\.be)$/.test(h))return'yt';if(/(facebook\.com|fb\.watch)$/.test(h))return'fb';return''}
+if(/tiktok\.com$/.test(h))return'tt';if(/(facebook\.com|fb\.watch|fb\.com)$/.test(h))return'fb';return''}
 function say(t,e){hint.textContent=t;hint.className=e?'err':''}
-$('u').oninput=()=>{const k=kind($('u').value.trim());['tt','yt','fb'].forEach(x=>$(x).classList.toggle('on',x==k))};
+$('u').oninput=()=>{const k=kind($('u').value.trim());['tt','fb'].forEach(x=>$(x).classList.toggle('on',x==k))};
 $('f').onsubmit=async e=>{e.preventDefault();const u=$('u').value.trim();
-if(!kind(u))return say('الرابط ده ما من تيك توك أو يوتيوب أو فيسبوك',1);
+if(!kind(u))return say('الموقع بيدعم روابط تيك توك وفيسبوك بس',1);
 $('res').style.display='none';$('go').disabled=true;say('منعم بيجيب الفيديو… أول مرة ممكن تاخد دقيقة ⏳');
 try{const r=await fetch('/info?url='+encodeURIComponent(u),{signal:AbortSignal.timeout(120000)});const d=await r.json();
 if(!r.ok)throw new Error(d.error||'خطأ');show(u,d);say('')}
