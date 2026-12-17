@@ -1,6 +1,8 @@
-import os, glob, tempfile, uuid
+import os, glob, tempfile, uuid, io
+from functools import lru_cache
 from urllib.parse import urlparse
-from flask import Flask, request, jsonify, send_file, send_from_directory, after_this_request
+from flask import Flask, request, jsonify, send_file, send_from_directory, after_this_request, Response
+from PIL import Image, ImageDraw
 import yt_dlp
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -19,6 +21,44 @@ def base_opts():
     return {"quiet": True, "noplaylist": True, "socket_timeout": 30}
 
 
+@lru_cache(maxsize=4)
+def make_png(w, h):
+    img = Image.new("RGB", (w, h), "#f4efe6")
+    d = ImageDraw.Draw(img)
+    if w != h:
+        d.rectangle([0, h - 30, w, h], fill="#111111")
+        d.rectangle([0, h - 30, w // 3, h], fill="#ff4f1f")
+        d.rectangle([w // 3, h - 30, 2 * w // 3, h], fill="#d4f53c")
+        s = 300
+    else:
+        s = int(w * 0.84)
+    x, y = (w - s) // 2, (h - s) // 2 - (15 if w != h else 0)
+    d.rounded_rectangle([x + 12, y + 12, x + s + 12, y + s + 12], radius=s // 4, fill="#111111")
+    d.rounded_rectangle([x, y, x + s, y + s], radius=s // 4, fill="#ff4f1f", outline="#111111", width=max(4, s // 60))
+    cx, sw = x + s / 2, s * 0.13
+    d.rectangle([cx - sw / 2, y + s * 0.2, cx + sw / 2, y + s * 0.56], fill="#111111")
+    d.polygon([(cx - s * 0.26, y + s * 0.48), (cx + s * 0.26, y + s * 0.48), (cx, y + s * 0.74)], fill="#111111")
+    d.rounded_rectangle([x + s * 0.28, y + s * 0.8, x + s * 0.72, y + s * 0.86], radius=8, fill="#111111")
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def png(w, h):
+    return Response(make_png(w, h), mimetype="image/png",
+                    headers={"Cache-Control": "public, max-age=604800"})
+
+
+@app.get("/og.png")
+def og():
+    return png(1200, 630)
+
+
+@app.get("/icon.png")
+def icon():
+    return png(512, 512)
+
+
 @app.get("/")
 def home():
     return send_from_directory(BASE, "index.html")
@@ -33,7 +73,7 @@ def health():
 def info():
     url = request.args.get("url", "").strip()
     if not allowed(url):
-        return jsonify(error="الموقع بيدعم تيك توك وفيسبوك بس"), 400
+        return jsonify(error="الموقع بيدعم تيك توك وإنستغرام وفيسبوك بس"), 400
     try:
         with yt_dlp.YoutubeDL({**base_opts(), "skip_download": True}) as ydl:
             d = ydl.extract_info(url, download=False)
@@ -51,7 +91,7 @@ def info():
 def download():
     url = request.args.get("url", "").strip()
     if not allowed(url):
-        return jsonify(error="الموقع بيدعم تيك توك وفيسبوك بس"), 400
+        return jsonify(error="الموقع بيدعم تيك توك وإنستغرام وفيسبوك بس"), 400
     q = request.args.get("q", "best")
     stem = os.path.join(TMP, f"monem_{uuid.uuid4().hex}")
     opts = {**base_opts(), "outtmpl": stem + ".%(ext)s"}
