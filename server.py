@@ -5,7 +5,7 @@ import yt_dlp
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.gettempdir()
-ALLOWED = ("tiktok.com", "facebook.com", "fb.watch", "fb.com")
+ALLOWED = ("tiktok.com", "instagram.com", "facebook.com", "fb.watch", "fb.com")
 
 app = Flask(__name__)
 
