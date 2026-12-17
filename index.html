@@ -3,138 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نزّل يا منعم | تحميل فيديوهات تيك توك وإنستغرام وفيسبوك</title>
-<meta name="description" content="حمّل فيديوهات تيك توك وإنستغرام وفيسبوك بجودة عالية، مجاناً وبدون تسجيل.">
-<style>
-:root{--bg:#f7f5f0;--card:#fff;--ink:#14161a;--soft:#5b616b;--line:#e6e2d9;--acc:#d9481f;--acc2:#b83a15;--ok:#1f8a5b;--r:18px}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"SF Arabic","Geeza Pro","Noto Kufi Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.c{max-width:1040px;margin:auto;padding:0 22px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
-.mark{width:38px;height:38px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:19px}
-.nav-l{display:flex;gap:22px;font-size:15px;color:var(--soft)}
-.nav-l a{text-decoration:none}.nav-l a:hover{color:var(--ink)}
-.hero{text-align:center;padding:56px 0 30px}
-.tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--soft);background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:99px}
-.tag i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
-h1{font-size:clamp(36px,6.4vw,64px);line-height:1.15;font-weight:800;letter-spacing:-.5px;margin:18px 0 14px}
-h1 em{font-style:normal;color:var(--acc)}
-.lead{font-size:18px;color:var(--soft);max-width:560px;margin:auto}
-.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;margin:36px auto 0;max-width:760px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 50px -20px rgba(20,22,26,.18)}
-form{display:flex;gap:10px}
-.in{flex:1;display:flex;align-items:center;gap:10px;background:var(--bg);border:1.5px solid transparent;border-radius:14px;padding:0 14px;transition:.2s}
-.in:focus-within{border-color:var(--acc);background:#fff}
-.in svg{width:20px;height:20px;color:var(--soft);flex-shrink:0}
-input{flex:1;border:0;background:none;font:inherit;font-size:16px;padding:16px 0;direction:ltr;outline:0;min-width:0}
-.pst{border:0;background:#fff;border:1px solid var(--line);font:inherit;font-size:13px;padding:6px 12px;border-radius:9px;cursor:pointer;color:var(--soft)}
-.go{border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;font-size:17px;padding:0 34px;border-radius:14px;cursor:pointer;transition:.15s}
-.go:hover{background:var(--acc2)}.go:disabled{opacity:.6;cursor:wait}
-.pfs{display:flex;justify-content:center;gap:8px;padding:12px 4px 4px;flex-wrap:wrap}
-.pf{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);padding:5px 12px;border-radius:99px;border:1px solid var(--line);transition:.2s}
-.pf svg{width:15px;height:15px}
-.pf.on{color:var(--ink);border-color:var(--ink);background:#fff;font-weight:700}
-#hint{text-align:center;font-size:14px;color:var(--soft);min-height:24px;margin-top:12px}
-#hint.err{color:var(--acc2)}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-left:6px}
-@keyframes s{to{transform:rotate(360deg)}}
-#res{display:none;max-width:760px;margin:16px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;gap:18px;animation:up .35s ease}
-@keyframes up{from{opacity:0;transform:translateY(8px)}}
-#res img{width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--bg);flex-shrink:0}
-#res h3{font-size:17px;line-height:1.5;margin-bottom:4px}
-#by{font-size:14px;color:var(--soft);margin-bottom:14px}
-#qs{display:flex;flex-wrap:wrap;gap:8px}
-.q{text-decoration:none;font-size:14px;padding:9px 16px;border-radius:11px;border:1px solid var(--line);background:var(--bg);transition:.15s}
-.q:hover{border-color:var(--ink)}
-.q.main{background:var(--ink);color:#fff;border-color:var(--ink)}
-section{padding:70px 0 0}
-.h2{text-align:center;font-size:30px;font-weight:800;margin-bottom:8px}
-.sub{text-align:center;color:var(--soft);margin-bottom:34px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.f{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.f b{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--bg);font-size:20px;margin-bottom:14px}
-.f h4{font-size:17px;margin-bottom:4px}
-.f p{font-size:14.5px;color:var(--soft)}
-.n{font-size:34px;font-weight:800;color:var(--acc);line-height:1}
-details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px;max-width:760px;margin-inline:auto}
-summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
-summary::after{content:"+";color:var(--soft);font-size:20px;line-height:1}
-details[open] summary::after{content:"−"}
-details p{color:var(--soft);font-size:15px;margin-top:8px}
-footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 0 70px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--soft)}
-@media(max-width:720px){.nav-l{display:none}form{flex-direction:column}.go{padding:15px}.g3{grid-template-columns:1fr}#res{flex-direction:column}#res img{width:100%;aspect-ratio:16/10}}
-</style>
+<title>ويو Weeyo | حمّل فيديوهات تيك توك وإنستغرام وفيسبوك</title>
+<meta name="description" content="ويو: حمّل فيديوهات تيك توك وإنستغرام وفيسبوك بجودة عالية، مجاناً وبدون تسجيل.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ff4f1f'/%3E%3Cpath d='M32 13v24M20 27l12 12 12-12' stroke='%23111' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='19' y='47' width='26' height='6' rx='3' fill='%23111'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta name="theme-color" content="#f4efe6">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Weeyo ويو">
+<meta property="og:url" content="https://moniem.onrender.com/">
+<meta property="og:title" content="ويو Weeyo | حمّل أي فيديو في ثواني">
+<meta property="og:description" content="تيك توك · إنستغرام · فيسبوك. مجاناً وبدون تسجيل.">
+<meta property="og:image" content="https://moniem.onrender.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="static/style.css">
 </head>
 <body>
+<div id="intro"><div><span>W</span><span>E</span><span>E</span><span>Y</span><span>O</span></div><i></i></div>
+<div id="pg"></div><div class="cur" id="c1"></div><div class="cur2" id="c2"></div><canvas id="cf"></canvas><div class="toast" id="toast"></div>
+<div id="drop"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><b data-i="dr">أفلت الرابط هنا</b></div></div>
+
 <div class="c">
-<nav><a class="logo" href="/"><span class="mark">↓</span>نزّل يا منعم</a>
-<div class="nav-l"><a href="#how">طريقة الاستخدام</a><a href="#faq">الأسئلة الشائعة</a></div></nav>
+<nav>
+<a class="logo" href="/"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M6 20h12"/></svg></span><span data-i="brand">ويو</span></a>
+<div class="nr"><a class="nl" href="#how" data-i="n1">طريقة الاستخدام</a><a class="nl" href="#ft" data-i="n3">المميزات</a><a class="nl" href="#faq" data-i="n2">الأسئلة</a>
+<button class="snd" id="snd" aria-label="sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+<div class="lg"><button data-l="ar">ع</button><button data-l="en">EN</button></div></div>
+</nav>
 
-<div class="hero">
-<span class="tag"><i></i>مجاني · بدون تسجيل · بدون برامج</span>
-<h1>حمّل أي فيديو<br>في <em>ثواني</em></h1>
-<p class="lead">الصق رابط الفيديو من تيك توك أو إنستغرام أو فيسبوك، واختار الجودة المناسبة ليك.</p>
+<div class="hero" id="hero">
+<div class="spot"></div>
+<div class="fw"><div class="fc f1" data-d="18"><b></b><i><svg viewBox="0 0 24 24" fill="#111"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg></i><em></em><u>0:24</u></div></div>
+<div class="fw"><div class="fc f2" data-d="-26"><b></b><i><svg viewBox="0 0 24 24" fill="none" stroke="#e1306c" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></i><em></em><u>0:58</u></div></div>
+<div class="fw"><div class="fc f3" data-d="22"><b></b><i><svg viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></i><em></em><u>2:10</u></div></div>
+<div class="fw"><div class="fc f4" data-d="-14"><b></b><i><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></i><u>MP3</u></div></div>
+<svg class="badge" viewBox="0 0 120 120"><defs><path id="cp" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#cp" id="bt"></textPath></text></svg>
 
-<div class="box">
-<form id="f">
-<label class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-<input id="u" type="url" placeholder="https://www.tiktok.com/@…" required autocomplete="off"><button type="button" class="pst" id="pst">لصق</button></label>
-<button class="go" id="go">تحميل</button>
+<span class="tag"><i></i><span data-i="pt">إنستغرام بقى مدعوم</span></span>
+<h1><span class="w" data-i="h1a">حمّل أي فيديو من</span><br><span class="w" style="animation-delay:.12s"><span class="chip tt" id="chip"><span id="cw">تيك توك</span></span></span></h1>
+<p class="lead" data-i="lead">الصق الرابط، اختار الجودة، وخلاص. مجاني، سريع، وبدون تسجيل.</p>
+<div class="fm">
+<form class="bx" id="f">
+<label class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+<input id="u" type="url" placeholder="https://www.tiktok.com/@…" required autocomplete="off"><button type="button" class="ps" id="ps" data-i="paste">لصق</button></label>
+<button class="go" id="go"><span data-i="go">نزّلو</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5"/></svg></button>
 </form>
 <div class="pfs">
-<span class="pf" id="tt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg>تيك توك</span>
-<span class="pf" id="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>إنستغرام</span>
-<span class="pf" id="fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>فيسبوك</span>
+<span class="pf" id="tt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg><span data-i="tt">تيك توك</span></span>
+<span class="pf" id="ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-i="ig">إنستغرام</span></span>
+<span class="pf" id="fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg><span data-i="fb">فيسبوك</span></span>
 </div>
-</div>
+<div class="kb"><span data-i="kb">أو اضغط</span> <kbd>⌘V</kbd> <span data-i="kb2">في أي مكان، أو اسحب الرابط وأفلته في الصفحة</span></div>
 <div id="hint"></div>
-<div id="res"><img id="th" alt=""><div><h3 id="ti"></h3><div id="by"></div><div id="qs"></div></div></div>
+<div id="res"><img id="th" alt=""><div class="rb"><span class="rp" id="rp"></span><h3 id="ti"></h3><div id="by"></div><div id="qs"></div></div></div>
+</div>
+</div>
 </div>
 
-<section id="how"><div class="h2">ثلاث خطوات بس</div><p class="sub">ما محتاج حساب ولا تطبيق</p>
-<div class="g3">
-<div class="f"><div class="n">١</div><h4>انسخ الرابط</h4><p>من التطبيق اضغط «مشاركة» ثم «نسخ الرابط».</p></div>
-<div class="f"><div class="n">٢</div><h4>الصقه هنا</h4><p>الصق الرابط في الخانة فوق واضغط «تحميل».</p></div>
-<div class="f"><div class="n">٣</div><h4>اختار الجودة</h4><p>فيديو بأعلى جودة متاحة أو صوت MP3 بس.</p></div>
-</div></section>
+<div class="mq"><div class="mt" id="m1"></div></div>
+<div class="mq mq2"><div class="mt" id="m2"></div></div>
 
-<section><div class="g3">
-<div class="f"><b>⚡</b><h4>سريع</h4><p>التحميل بيبدأ مباشرة بعد ما تختار الجودة.</p></div>
-<div class="f"><b>📱</b><h4>يشتغل في كل مكان</h4><p>من الجوال أو الكمبيوتر، من أي متصفح.</p></div>
-<div class="f"><b>🔒</b><h4>خصوصيتك محفوظة</h4><p>ما بنحفظ الفيديوهات ولا الروابط بعد التحميل.</p></div>
-</div></section>
+<div class="c">
+<section id="how">
+<span class="eyb rv" data-i="l1">طريقة الاستخدام</span>
+<div class="h2 rv"><span data-i="s1a">تلاتة خطوات،</span> <em data-i="s1b">وبس.</em></div>
+<div class="story">
+<div class="stk"><div class="phone a1" id="ph"><div class="nt"></div>
+<div class="sc sc1"><div class="vg"></div><div class="si"><i></i><i></i><i class="sh1"></i></div><div class="cap"><b>@weeyo</b><span>✦ ✦ ✦</span></div>
+<div class="sheet"><div class="sg2"><i></i><i></i><i></i><i></i></div><div class="cl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span data-i="p1">نسخ الرابط</span></div></div>
+<div class="ok1" data-i="p2">اتنسخ الرابط ✓</div></div>
+<div class="sc sc2"><div class="ml"><span class="mk sm"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5"/></svg></span><b data-i="brand">ويو</b></div><div class="mh" data-i="h1a">حمّل أي فيديو من</div><div class="mi"><span class="ty">tiktok.com/@weeyo/video/72913</span></div><div class="mb" data-i="go">نزّلو</div><div class="tap"></div></div>
+<div class="sc sc3"><div class="th3"></div><div class="qc"><span>480p</span><span>720p</span><span class="on">1080p</span></div><div class="pb"><u></u></div><div class="dn"><i><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></i><b data-i="p3">اتحفظ في جهازك</b></div></div>
+</div></div>
+<div class="blks">
+<div class="blk" data-s="1"><div class="sn">01</div><h4 data-i="a1">انسخ الرابط</h4><p data-i="a1p">في تيك توك أو إنستغرام أو فيسبوك، اضغط «مشاركة» وبعدها «نسخ الرابط».</p></div>
+<div class="blk" data-s="2"><div class="sn">02</div><h4 data-i="a2">الصقه في ويو</h4><p data-i="a2p">الصق الرابط في الخانة فوق واضغط «نزّلو». أو بس اضغط ⌘V في أي حتة في الصفحة.</p></div>
+<div class="blk" data-s="3"><div class="sn">03</div><h4 data-i="a3">اختار الجودة</h4><p data-i="a3p">فيديو بأعلى جودة متاحة، أو صوت MP3 بس. والملف بيتحفظ في جهازك طوالي.</p></div>
+</div></div></section>
 
-<section id="faq"><div class="h2">الأسئلة الشائعة</div><p class="sub">&nbsp;</p>
-<details><summary>هل الموقع مجاني؟</summary><p>أيوه، مجاني بالكامل وبدون تسجيل.</p></details>
-<details><summary>ليه أول تحميل بيتأخر شوية؟</summary><p>لو الموقع ما اتستخدم لفترة، الخادم بياخد حوالي دقيقة عشان يشتغل. بعدها التحميل بيكون سريع.</p></details>
-<details><summary>ليه بعض الفيديوهات ما بتتحمّل؟</summary><p>الفيديوهات الخاصة أو المحمية أو المحذوفة ما بنقدر نحمّلها. اتأكد إن الفيديو عام.</p></details>
-<details><summary>وين بيتحفظ الفيديو؟</summary><p>في مجلد التنزيلات في جهازك. في الآيفون بيظهر في تطبيق «الملفات».</p></details>
+<section id="hist" hidden>
+<span class="eyb" data-i="l4">في جهازك بس</span>
+<div class="h2"><span data-i="s4a">آخر</span> <em data-i="s4b">تحميلاتك.</em></div>
+<div class="pols" id="pols"></div>
+<button class="clr" id="clr" data-i="clr">امسح القائمة</button>
 </section>
 
-<footer><span>© نزّل يا منعم</span><span>استخدم الموقع لفيديوهاتك أو المحتوى المسموح بتحميله فقط.</span></footer>
+<section id="ft">
+<span class="eyb rv" data-i="l2">المميزات</span>
+<div class="h2 rv"><span data-i="s3a">صغير في الاسم،</span> <em data-i="s3b">كبير في الشغل.</em></div>
+<div class="bento">
+<div class="bc dk s4 rv"><div class="qp" id="qp"><span>360p</span><span>480p</span><span>720p</span><span>1080p</span></div><h4 data-i="b1">اختار الجودة الإنت عايزها</h4><p data-i="b1p">من جودة خفيفة للنت البطيء، لحدي Full HD.</p></div>
+<div class="bc lm s2 rv"><div class="wv" id="wv"></div><h4 data-i="b2">صوت MP3 بس</h4><p data-i="b2p">للأغاني والبودكاست.</p></div>
+<div class="bc orb s2 rv"><div class="sg">0<small data-i="b3n"> إعلانات</small></div><h4 data-i="b3">نضيف تماماً</h4><p data-i="b3p">بدون إعلانات ولا نوافذ مزعجة.</p></div>
+<div class="bc s2 rv"><div class="lk"><svg viewBox="0 0 64 64" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"><path class="sh" d="M20 30V20a12 12 0 0 1 24 0v10"/><rect x="12" y="30" width="40" height="28" rx="7" fill="#d4f53c"/><circle cx="32" cy="44" r="3.5" fill="#111"/></svg></div><h4 data-i="b4">خصوصيتك محفوظة</h4><p data-i="b4p">الفيديو بيتمسح من الخادم أول ما يوصلك.</p></div>
+<div class="bc s2 rv"><div class="dvs"><b></b><b></b><b></b></div><h4 data-i="b5">في أي جهاز</h4><p data-i="b5p">جوال، تابلت، أو كمبيوتر.</p></div>
+</div></section>
+
+<section id="faq"><div class="fq">
+<div><span class="eyb rv" data-i="l3">الأسئلة</span><div class="h2 rv"><span data-i="s2a">عندك</span> <em data-i="s2b">سؤال؟</em></div></div>
+<div class="rv">
+<details><summary><span data-i="q1">هل ويو مجاني؟</span><i></i></summary><p data-i="q1a">أيوه، مجاني بالكامل وبدون تسجيل.</p></details>
+<details><summary><span data-i="q2">ليه بعض الفيديوهات ما بتتحمّل؟</span><i></i></summary><p data-i="q2a">الفيديوهات الخاصة أو المحذوفة ما بنقدر نحمّلها. اتأكد إن الفيديو عام.</p></details>
+<details><summary><span data-i="q3">وين بيتحفظ الفيديو؟</span><i></i></summary><p data-i="q3a">في مجلد التنزيلات في جهازك. في الآيفون بيظهر في تطبيق «الملفات».</p></details>
+<details><summary><span data-i="q4">هل بتحفظوا الفيديوهات؟</span><i></i></summary><p data-i="q4a">لا. الفيديو بيتمسح من الخادم أول ما يوصل جهازك. وقائمة «آخر تحميلاتك» محفوظة في جهازك إنت بس.</p></details>
+</div></div></section>
+
+<div class="cta rv"><div class="ring a"></div><div class="ring b"></div><h3 data-i="ct">يلا، نزّل أول فيديو.</h3><p data-i="cs">الصق الرابط وخلي الباقي على ويو.</p><a href="#" id="up"><span data-i="cb">ابدأ الآن</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V8M7 13l5-5 5 5"/></svg></a></div>
+
+<footer><div class="big">WEEYO</div><div class="fb2"><span>© 2026 Weeyo ويو</span><span data-i="fo">استخدم ويو لفيديوهاتك أو المحتوى المسموح بتحميله فقط.</span></div></footer>
 </div>
-<script>
-const $=x=>document.getElementById(x),hint=$('hint');
-function kind(u){let h='';try{h=new URL(u).hostname}catch(e){}
-if(/tiktok\.com$/.test(h))return'tt';if(/instagram\.com$/.test(h))return'ig';if(/(facebook\.com|fb\.watch|fb\.com)$/.test(h))return'fb';return''}
-function say(t,e,l){hint.innerHTML='';if(l){const s=document.createElement('span');s.className='spin';hint.appendChild(s)}hint.append(t);hint.className=e?'err':''}
-$('u').oninput=()=>{const k=kind($('u').value.trim());['tt','ig','fb'].forEach(x=>$(x).classList.toggle('on',x==k))};
-$('pst').onclick=async()=>{try{$('u').value=await navigator.clipboard.readText();$('u').oninput()}catch(e){say('استخدم ⌘V أو Ctrl+V للصق',1)}};
-$('f').onsubmit=async e=>{e.preventDefault();const u=$('u').value.trim();
-if(!kind(u))return say('الموقع بيدعم روابط تيك توك وإنستغرام وفيسبوك',1);
-$('res').style.display='none';$('go').disabled=true;say('جاري جلب الفيديو…',0,1);
-try{const r=await fetch('/info?url='+encodeURIComponent(u),{signal:AbortSignal.timeout(120000)});const d=await r.json();
-if(!r.ok)throw new Error(d.error||'خطأ');show(u,d);say('')}
-catch(err){say(err.name=='TimeoutError'?'الخادم اتأخر، جرّب تاني بعد شوية':'ما قدرنا نجيب الفيديو. اتأكد إن الرابط صحيح والفيديو عام.',1)}
-finally{$('go').disabled=false}};
-function show(u,d){$('th').src=d.thumbnail||'';$('ti').textContent=d.title||'فيديو';
-const t=d.duration?Math.floor(d.duration/60)+':'+String(Math.round(d.duration%60)).padStart(2,'0'):'';
-$('by').textContent=[d.uploader,t].filter(Boolean).join(' · ');
-const qs=$('qs');qs.innerHTML='';
-const add=(q,l,m)=>{const a=document.createElement('a');a.className='q'+(m?' main':'');a.textContent=l;a.href='/download?url='+encodeURIComponent(u)+'&q='+q;a.onclick=()=>say('التحميل بدأ، استنى شوية…',0,1);qs.appendChild(a)};
-add('best','تحميل بأعلى جودة',1);(d.qualities||[]).forEach(h=>add(h,h+'p'));add('audio','صوت MP3');
-$('res').style.display='flex'}
-</script>
+<script src="static/app.js"></script>
 </body>
 </html>
