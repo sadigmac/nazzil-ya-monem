@@ -59,6 +59,17 @@ def icon():
     return png(512, 512)
 
 
+@app.get("/icon-192.png")
+def icon192():
+    return png(192, 192)
+
+
+@app.get("/sw.js")
+def sw():
+    r = send_from_directory(os.path.join(BASE, "static"), "sw.js", mimetype="application/javascript")
+    r.headers["Cache-Control"] = "no-cache"
+    return r
+
 @app.get("/")
 def home():
     return send_from_directory(BASE, "index.html")
