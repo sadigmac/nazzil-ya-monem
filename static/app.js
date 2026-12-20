@@ -174,3 +174,14 @@ if(demo)toast(T[L].dn);else{say(T[L].dl);localStorage.setItem('wc',(+localStorag
 if(cur)addH(cur)});
 
 setT(TH);setL(L);
+
+/* links shared from other apps: open the video and start the download */
+let autoDL=false;const _show=show;
+show=function(u,d){_show(u,d);if(autoDL){autoDL=false;const a=document.querySelector('#qs .q.m');if(a)setTimeout(()=>a.click(),700)}};
+(function(){const p=new URLSearchParams(location.search),raw=[p.get('url'),p.get('text'),p.get('title')].filter(Boolean).join(' ');
+if(!raw)return;history.replaceState(null,'',location.pathname);
+const m=raw.match(/https?:\/\/[^\s"'<>]+/),link=m?m[0].replace(/[).,!؟،]+$/,''):'';
+if(!kind(link)){say(T[L].bad,1);mood('sad',T[L].m6,2600);return}
+autoDL=true;U.value=link;U.oninput();toast(L=='ar'?'وصل الرابط ✓ ويو بيبدأ طوالي':'Link received ✓ starting now');setTimeout(()=>$('f').requestSubmit(),700)})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
